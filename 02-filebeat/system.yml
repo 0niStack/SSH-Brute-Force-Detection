@@ -1,0 +1,7 @@
+- module: system
+  syslog:
+    enabled: true
+  auth:
+    enabled: true
+    # Debian/Ubuntu. On RHEL-family use /var/log/secure*
+    var.paths: ["/var/log/auth.log*"]

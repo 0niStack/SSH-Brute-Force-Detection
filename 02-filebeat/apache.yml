@@ -1,0 +1,5 @@
+- module: apache
+  access:
+    enabled: true
+  error:
+    enabled: true

@@ -1,0 +1,25 @@
+{
+  "name": "Potential Internal Linux SSH Brute Force Detected",
+  "description": "Detects 3 or more failed SSH logins from the same source IP within 60 seconds.",
+  "type": "threshold",
+  "language": "kuery",
+  "query": "event.category:authentication and event.outcome:failure and event.dataset:system.auth and process.name:sshd",
+  "index": ["filebeat-*", "logs-system.auth-*"],
+  "threshold": { "field": ["source.ip"], "value": 3 },
+  "interval": "1m",
+  "from": "now-60s",
+  "to": "now",
+  "risk_score": 47,
+  "severity": "medium",
+  "tags": ["Linux", "SSH", "Brute Force", "Credential Access"],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": { "id": "TA0006", "name": "Credential Access", "reference": "https://attack.mitre.org/tactics/TA0006/" },
+      "technique": [
+        { "id": "T1110", "name": "Brute Force", "reference": "https://attack.mitre.org/techniques/T1110/" }
+      ]
+    }
+  ],
+  "enabled": true
+}
